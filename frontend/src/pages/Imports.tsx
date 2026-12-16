@@ -15,7 +15,7 @@ export default function Imports() {
   return (
     <>
       <div className="page-heading">
-        <div><div className="eyebrow">Your data trail</div><h1>Import history</h1><p className="subtitle">Every statement you've imported. Undo an import to remove exactly the transactions it added.</p></div>
+        <div><h1>Import history</h1><p className="subtitle">Every statement you've imported. Undo an import to remove exactly the transactions it added.</p></div>
         <div className="heading-actions"><button className="button primary" onClick={openImport}><FileUp size={15} /> Import statement</button></div>
       </div>
       <Panel>

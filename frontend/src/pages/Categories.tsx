@@ -30,7 +30,7 @@ export default function Categories() {
   return (
     <>
       <div className="page-heading">
-        <div><div className="eyebrow">Your system, your rules</div><h1>Categories & rules</h1><p className="subtitle">Rules categorise new imports automatically. Manual and AI choices are never overwritten.</p></div>
+        <div><h1>Categories & rules</h1><p className="subtitle">Rules categorise new imports automatically. Manual and AI choices are never overwritten.</p></div>
         <div className="heading-actions"><button className="button primary" onClick={() => setEditing({ kind: 'expense', color: CATEGORY_COLORS[0], icon: 'tag' })}><Plus size={15} /> New category</button></div>
       </div>
       <section className="category-columns">
@@ -39,7 +39,7 @@ export default function Categories() {
             <div className="category-list">
               {categories.filter(c => c.kind === kind).map(c => (
                 <div className="category-item" key={c.id}>
-                  <span className="merchant-icon small" style={{ color: c.color, background: `${c.color}1f` }}><CategoryIcon icon={c.icon} size={13} /></span>
+                  <span className="merchant-icon small" style={{ color: c.color }}><CategoryIcon icon={c.icon} size={13} /></span>
                   <div><strong>{c.name}</strong><small>{usage?.transactions[c.id] ?? 0} transactions · {usage?.rules[c.id] ?? 0} rules</small></div>
                   <button className="icon-button ghost" aria-label={`Edit ${c.name}`} onClick={() => setEditing(c)}><Pencil size={13} /></button>
                   <button className="icon-button ghost" aria-label={`Delete ${c.name}`} onClick={async () => {

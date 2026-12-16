@@ -44,7 +44,7 @@ export function TransactionTable({ txs, selectable, selected, onToggle, onToggle
               )}
               <td>
                 <div className="transaction-cell">
-                  <div className="merchant-icon" style={t.category ? { color: t.category.color, background: `${t.category.color}1f` } : undefined}>
+                  <div className="merchant-icon" style={t.category ? { color: t.category.color } : undefined}>
                     {t.category ? <CategoryIcon icon={t.category.icon} /> : t.merchant.slice(0, 1).toUpperCase()}
                   </div>
                   <div className="merchant-copy">

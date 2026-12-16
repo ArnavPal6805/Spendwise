@@ -1,4 +1,4 @@
-import { CalendarClock, CalendarRange, EyeOff, RefreshCw, Repeat, RotateCcw } from 'lucide-react'
+import { EyeOff, RefreshCw, RotateCcw } from 'lucide-react'
 import { useMoney } from '../auth/AuthContext'
 import { errorText, useToast } from '../components/Toast'
 import { Empty, ErrorState, Metric, Panel, Spinner } from '../components/ui'
@@ -26,7 +26,7 @@ export default function Subscriptions() {
   return (
     <>
       <div className="page-heading">
-        <div><div className="eyebrow">Recurring charges</div><h1>Subscriptions</h1><p className="subtitle">Detected automatically from charges with a regular schedule and a stable amount.</p></div>
+        <div><h1>Subscriptions</h1><p className="subtitle">Detected automatically from charges with a regular schedule and a stable amount.</p></div>
         <div className="heading-actions"><button className="button secondary" disabled={rescan.isPending} onClick={async () => { try { const r = await rescan.mutateAsync(undefined); toast(`Found ${r.detected} recurring charges.`) } catch (err) { toast(errorText(err), 'error') } }}><RefreshCw size={15} /> Rescan</button></div>
       </div>
       {isLoading ? <Spinner /> : error ? <ErrorState error={error} onRetry={() => refetch()} /> : subs.length === 0 ? (
@@ -34,9 +34,9 @@ export default function Subscriptions() {
       ) : (
         <>
           <section className="metrics three">
-            <Metric title="Active subscriptions" value={String(active.length)} icon={<CalendarClock size={17} />} tone="purple" foot={`${subs.length - active.length} inactive`} />
-            <Metric title="Monthly cost" value={money(yearly / 12)} icon={<Repeat size={17} />} tone="orange" foot="Averaged across cadences" />
-            <Metric title="Yearly cost" value={money(yearly)} icon={<CalendarRange size={17} />} tone="blue" foot={nextUp ? `Next: ${nextUp.merchant} on ${formatDate(nextUp.next_expected, money.locale)}` : ''} />
+            <Metric title="Active subscriptions" value={String(active.length)} foot={`${subs.length - active.length} inactive`} />
+            <Metric title="Monthly cost" value={money(yearly / 12)} foot="Averaged across cadences" />
+            <Metric title="Yearly cost" value={money(yearly)} foot={nextUp ? `Next: ${nextUp.merchant} on ${formatDate(nextUp.next_expected, money.locale)}` : ''} />
           </section>
           <Panel>
             <div className="subscription-grid">

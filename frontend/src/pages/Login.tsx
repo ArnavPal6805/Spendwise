@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BarChart3, ShieldCheck, Sparkles, Wallet } from 'lucide-react'
+import { Wallet } from 'lucide-react'
 import { useAuth } from '../auth/AuthContext'
 import { errorText } from '../components/Toast'
 
@@ -26,13 +26,17 @@ export default function Login() {
     <div className="auth-page">
       <div className="auth-hero">
         <div className="brand"><div className="brand-icon"><Wallet size={19} /></div><span>spend<span className="brand-accent">wise</span></span></div>
-        <h1>Understand where your money goes.</h1>
-        <p>Import bank statements and get categorised spending, budgets, subscription tracking and savings goals, with optional AI insights.</p>
-        <ul>
-          <li><BarChart3 size={17} /> Trends, forecasts and outlier detection</li>
-          <li><Sparkles size={17} /> Ask questions about your spending in plain English</li>
-          <li><ShieldCheck size={17} /> Your data stays on your own server</li>
-        </ul>
+        <h1>Every rupee, accounted for.</h1>
+        <p>Import a bank statement, CSV or PDF. SpendWise files every line under a category, tracks budgets and subscriptions, and flags anything unusual.</p>
+        <table className="ledger-sample" aria-label="Example of categorised statement lines">
+          <caption>From statement to ledger</caption>
+          <tbody>
+            <tr><td>UPI/SWIGGY/881201</td><td>Dining</td><td>−450.00</td></tr>
+            <tr><td>NETFLIX.COM SUBSCRIPTION</td><td>Entertainment</td><td>−649.00</td></tr>
+            <tr><td>BESCOM ELECTRICITY</td><td>Bills &amp; Utilities</td><td>−1,462.00</td></tr>
+            <tr><td>SALARY ACME CORP</td><td>Income</td><td>+85,000.00</td></tr>
+          </tbody>
+        </table>
       </div>
       <div className="auth-card">
         <div className="segmented full">

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { ArrowDownLeft, ArrowUpRight, LoaderCircle, PiggyBank, Send, Sparkles } from 'lucide-react'
+import { LoaderCircle, Send, Sparkles } from 'lucide-react'
 import { useMoney } from '../auth/AuthContext'
 import { Markdown } from '../components/Markdown'
 import { errorText } from '../components/Toast'
@@ -25,7 +25,7 @@ export default function Insights() {
   return (
     <>
       <div className="page-heading">
-        <div><div className="eyebrow">Patterns over time</div><h1>Insights</h1><p className="subtitle">Trends across months, plus answers to your own questions.</p></div>
+        <div><h1>Insights</h1><p className="subtitle">Trends across months, plus answers to your own questions.</p></div>
         <div className="heading-actions">
           <div className="segmented">{[3, 6, 12].map(n => <button key={n} className={range === n ? 'active' : ''} onClick={() => setRange(n)}>{n} months</button>)}</div>
         </div>
@@ -34,9 +34,9 @@ export default function Insights() {
       {isLoading ? <Spinner /> : error || !data ? <ErrorState error={error} onRetry={() => refetch()} /> : (
         <>
           <section className="metrics three">
-            <Metric title="Average monthly income" value={money(data.averages.income)} icon={<ArrowDownLeft size={17} />} tone="green" foot="Across months with activity" />
-            <Metric title="Average monthly spend" value={money(data.averages.expenses)} icon={<ArrowUpRight size={17} />} tone="purple" foot={`Last ${range} months`} />
-            <Metric title="Average saved" value={money(data.averages.income - data.averages.expenses)} icon={<PiggyBank size={17} />} tone="blue"
+            <Metric title="Average monthly income" value={money(data.averages.income)} foot="Across months with activity" />
+            <Metric title="Average monthly spend" value={money(data.averages.expenses)} foot={`Last ${range} months`} />
+            <Metric title="Average saved" value={money(data.averages.income - data.averages.expenses)}
               foot={data.averages.income ? `${Math.round(((data.averages.income - data.averages.expenses) / data.averages.income) * 100)}% of income` : '—'} />
           </section>
           <section className="chart-grid even">
@@ -48,8 +48,8 @@ export default function Insights() {
                   <YAxis tickLine={false} axisLine={false} tick={axisTick} width={52} tickFormatter={v => money(v, { compact: true })} />
                   <Tooltip {...chartTooltip} formatter={(v, n) => [money(Number(v)), n === 'income' ? 'Income' : 'Spending']} labelFormatter={m => monthLabel(String(m), money.locale)} />
                   <Legend formatter={v => (v === 'income' ? 'Income' : 'Spending')} />
-                  <Bar dataKey="income" fill="var(--green)" radius={[4, 4, 0, 0]} maxBarSize={28} />
-                  <Bar dataKey="expenses" fill="var(--accent)" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                  <Bar dataKey="income" fill="var(--green)" radius={0} maxBarSize={28} />
+                  <Bar dataKey="expenses" fill="var(--accent)" radius={0} maxBarSize={28} />
                 </BarChart>
               </ResponsiveContainer>
             </Panel>

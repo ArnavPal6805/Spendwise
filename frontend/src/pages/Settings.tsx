@@ -25,7 +25,7 @@ export default function Settings() {
 
   return (
     <>
-      <div className="page-heading"><div><div className="eyebrow">Your account</div><h1>Settings</h1><p className="subtitle">Profile, display preferences and your data.</p></div></div>
+      <div className="page-heading"><div><h1>Settings</h1><p className="subtitle">Profile, display preferences and your data.</p></div></div>
       <div className="settings-grid">
         <Panel title="Profile & display" subtitle="Currency and number format apply everywhere in the app.">
           <form className="form" onSubmit={async e => {

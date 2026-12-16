@@ -19,7 +19,7 @@ export default function Goals() {
   return (
     <>
       <div className="page-heading">
-        <div><div className="eyebrow">Save on purpose</div><h1>Savings goals</h1><p className="subtitle">Track progress and see how much to set aside each month.</p></div>
+        <div><h1>Savings goals</h1><p className="subtitle">Track progress and see how much to set aside each month.</p></div>
         <div className="heading-actions"><button className="button primary" onClick={() => setEditing({})}><Plus size={15} /> New goal</button></div>
       </div>
       {isLoading ? <Spinner /> : error ? <ErrorState error={error} onRetry={() => refetch()} /> : goals.length === 0 ? (

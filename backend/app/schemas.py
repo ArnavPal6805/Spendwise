@@ -79,7 +79,7 @@ CategoryKind = Literal["expense", "income", "transfer"]
 class CategoryIn(BaseModel):
     name: str = Field(min_length=1, max_length=80)
     kind: CategoryKind = "expense"
-    color: str = Field("#8b7cff", pattern=HEX_COLOR)
+    color: str = Field("#6b8fb5", pattern=HEX_COLOR)
     icon: str = Field("tag", max_length=40)
 
 
@@ -245,7 +245,7 @@ class GoalIn(BaseModel):
     target_amount: float = Field(gt=0)
     saved_amount: float = Field(0, ge=0)
     target_date: date | None = None
-    color: str = Field("#34d399", pattern=HEX_COLOR)
+    color: str = Field("#3f8f5f", pattern=HEX_COLOR)
 
 
 class GoalUpdate(BaseModel):

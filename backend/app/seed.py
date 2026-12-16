@@ -151,7 +151,7 @@ def seed(reset: bool = False) -> User:
                 target_amount=300000,
                 saved_amount=145000,
                 target_date=today + timedelta(days=240),
-                color="#34d399",
+                color="#3f8f5f",
             )
         )
         db.add(
@@ -161,7 +161,7 @@ def seed(reset: bool = False) -> User:
                 target_amount=120000,
                 saved_amount=38000,
                 target_date=today + timedelta(days=150),
-                color="#38bdf8",
+                color="#3a7cb8",
             )
         )
         db.commit()

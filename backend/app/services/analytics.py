@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from ..models import Budget, Goal, Subscription, Transaction
 
-UNCATEGORIZED = {"id": None, "name": "Uncategorized", "color": "#64748b", "icon": "circle-help"}
+UNCATEGORIZED = {"id": None, "name": "Uncategorized", "color": "#8c8a82", "icon": "circle-help"}
 
 
 def month_bounds(month: str) -> tuple[date, date]:

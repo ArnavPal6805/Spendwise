@@ -55,7 +55,7 @@ export default function Transactions() {
   return (
     <>
       <div className="page-heading">
-        <div><div className="eyebrow">Every transaction, searchable</div><h1>Transactions</h1><p className="subtitle">Click any row to recategorise, add notes or exclude it from totals.</p></div>
+        <div><h1>Transactions</h1><p className="subtitle">Click any row to recategorise, add notes or exclude it from totals.</p></div>
         <div className="heading-actions">
           {ai?.enabled && filters.category === 'none' && (
             <button className="button secondary" disabled={aiCategorize.isPending} onClick={async () => {

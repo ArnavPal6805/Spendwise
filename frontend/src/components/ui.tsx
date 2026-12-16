@@ -15,7 +15,7 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   shirt: Shirt, 'gamepad-2': Gamepad2, bus: Bus, 'book-open': BookOpen, landmark: Landmark, gift: Gift, dumbbell: Dumbbell,
 }
 
-export const CATEGORY_COLORS = ['#34d399', '#fb923c', '#38bdf8', '#a78bfa', '#fbbf24', '#f472b6', '#fb7185', '#2dd4bf', '#818cf8', '#60a5fa', '#4ade80', '#94a3b8']
+export const CATEGORY_COLORS = ['#3f8f5f', '#c8742c', '#3a7cb8', '#8a63c7', '#c9a227', '#c2557a', '#d0513f', '#2f9a93', '#5b6fc7', '#6b8fb5', '#7aa83f', '#8c8a82']
 
 export function CategoryIcon({ icon, size = 15 }: { icon?: string; size?: number }) {
   const Icon = (icon && CATEGORY_ICONS[icon]) || Tag
@@ -23,13 +23,8 @@ export function CategoryIcon({ icon, size = 15 }: { icon?: string; size?: number
 }
 
 export function CategoryBadge({ category }: { category: Pick<Category, 'name' | 'color' | 'icon'> | null }) {
-  if (!category) return <span className="badge muted">Uncategorized</span>
-  return (
-    <span className="badge" style={{ color: category.color, background: `${category.color}1f` }}>
-      <CategoryIcon icon={category.icon} size={12} />
-      {category.name}
-    </span>
-  )
+  if (!category) return <span className="badge muted"><i />Uncategorized</span>
+  return <span className="badge"><i style={{ background: category.color }} />{category.name}</span>
 }
 
 export function Spinner({ label = 'Loading…' }: { label?: string }) {
@@ -103,10 +98,10 @@ export function ProgressBar({ percent, color, danger }: { percent: number; color
   )
 }
 
-export function Metric({ title, value, icon, tone, foot }: { title: string; value: string; icon: ReactNode; tone: string; foot?: ReactNode }) {
+export function Metric({ title, value, foot }: { title: string; value: string; foot?: ReactNode }) {
   return (
     <div className="metric-card">
-      <div className="metric-top"><span>{title}</span><div className={`metric-icon ${tone}`}>{icon}</div></div>
+      <div className="metric-top">{title}</div>
       <strong className="metric-value">{value}</strong>
       <div className="metric-foot">{foot}</div>
     </div>

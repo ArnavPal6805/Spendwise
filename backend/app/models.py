@@ -55,7 +55,7 @@ class Category(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     name: Mapped[str] = mapped_column(String(80))
     kind: Mapped[str] = mapped_column(String(20), default="expense")  # expense | income | transfer
-    color: Mapped[str] = mapped_column(String(9), default="#8b7cff")
+    color: Mapped[str] = mapped_column(String(9), default="#6b8fb5")
     icon: Mapped[str] = mapped_column(String(40), default="tag")
 
 
@@ -151,7 +151,7 @@ class Goal(Base):
     target_amount: Mapped[Decimal] = mapped_column(Money)
     saved_amount: Mapped[Decimal] = mapped_column(Money, default=Decimal("0"))
     target_date: Mapped[date | None] = mapped_column(Date, nullable=True)
-    color: Mapped[str] = mapped_column(String(9), default="#34d399")
+    color: Mapped[str] = mapped_column(String(9), default="#3f8f5f")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 

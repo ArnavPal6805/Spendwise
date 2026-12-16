@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
-import { Bar, CartesianGrid, Cell, ComposedChart, Line, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { Activity, ArrowDownLeft, ArrowUpRight, CircleAlert, CircleCheck, FileUp, TrendingUp } from 'lucide-react'
+import { Bar, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { CircleAlert, CircleCheck, FileUp } from 'lucide-react'
 import { useMoney } from '../auth/AuthContext'
 import { MonthPicker } from '../components/MonthPicker'
 import { TransactionTable } from '../components/TransactionTable'
@@ -10,7 +10,7 @@ import { currentMonth, formatDate, formatPercent, monthEnd, monthLabel } from '.
 import { useOverview, useTransactions } from '../lib/queries'
 
 export const chartTooltip = {
-  contentStyle: { background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 10, color: 'var(--text)', fontSize: 12 },
+  contentStyle: { background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 2, fontFamily: 'var(--font-mono)', color: 'var(--text)', fontSize: 12 },
   itemStyle: { color: 'var(--text)' },
   labelStyle: { color: 'var(--text-muted)' },
 }
@@ -28,7 +28,7 @@ export default function Dashboard() {
 
   const heading = (
     <div className="page-heading">
-      <div><div className="eyebrow">Your money, in focus</div><h1>Financial overview</h1><p className="subtitle">{monthLabel(month, money.locale)} at a glance.</p></div>
+      <div><h1>Financial overview</h1><p className="subtitle">{monthLabel(month, money.locale)} at a glance.</p></div>
       <div className="heading-actions"><MonthPicker month={month} onChange={setMonth} /></div>
     </div>
   )
@@ -52,14 +52,14 @@ export default function Dashboard() {
     <>
       {heading}
       <section className="metrics">
-        <Metric title="Spent" value={money(o.expenses)} icon={<ArrowUpRight size={17} />} tone="purple"
+        <Metric title="Spent" value={money(o.expenses)}
           foot={change === null ? 'No data for last month' : <span className={change > 0 ? 'neg' : 'pos'}>{change > 0 ? '▲' : '▼'} {Math.abs(change)}% vs last month</span>} />
-        <Metric title="Received" value={money(o.income)} icon={<ArrowDownLeft size={17} />} tone="green" foot={`${o.transaction_count} transactions this month`} />
-        <Metric title="Net cash flow" value={money(o.net)} icon={<Activity size={17} />} tone="blue"
+        <Metric title="Received" value={money(o.income)} foot={`${o.transaction_count} transactions this month`} />
+        <Metric title="Net cash flow" value={money(o.net)}
           foot={o.savings_rate === null ? 'No income recorded' : <span className={o.savings_rate < 0 ? 'neg' : 'pos'}>Savings rate {formatPercent(o.savings_rate)}</span>} />
         {o.forecast_expenses !== null
-          ? <Metric title="Month-end forecast" value={money(o.forecast_expenses)} icon={<TrendingUp size={17} />} tone="orange" foot="Projected from your daily run-rate" />
-          : <Metric title="Largest category" value={o.category_spend[0]?.name ?? '—'} icon={<TrendingUp size={17} />} tone="orange" foot={o.category_spend[0] ? `${money(o.category_spend[0].amount)} · ${o.category_spend[0].share}% of spend` : ''} />}
+          ? <Metric title="Month-end forecast" value={money(o.forecast_expenses)} foot="Projected from your daily run-rate" />
+          : <Metric title="Largest category" value={o.category_spend[0]?.name ?? '—'} foot={o.category_spend[0] ? `${money(o.category_spend[0].amount)} · ${o.category_spend[0].share}% of spend` : ''} />}
       </section>
 
       <section className="chart-grid">
@@ -72,7 +72,7 @@ export default function Dashboard() {
                 <YAxis yAxisId="d" tickLine={false} axisLine={false} tick={axisTick} width={48} tickFormatter={v => money(v, { compact: true })} />
                 <YAxis yAxisId="c" orientation="right" hide />
                 <Tooltip {...chartTooltip} formatter={(v, n) => [money(Number(v)), n === 'cumulative' ? 'Month to date' : 'That day']} labelFormatter={d => `Day ${d}`} />
-                <Bar yAxisId="d" dataKey="amount" fill="var(--accent)" radius={[4, 4, 0, 0]} maxBarSize={14} />
+                <Bar yAxisId="d" dataKey="amount" fill="var(--accent)" radius={0} maxBarSize={14} />
                 <Line yAxisId="c" dataKey="cumulative" stroke="var(--blue)" strokeWidth={2} dot={false} type="monotone" />
               </ComposedChart>
             </ResponsiveContainer>
@@ -81,16 +81,11 @@ export default function Dashboard() {
         <Panel title="Where it went" subtitle="Spending by category" actions={<Link className="link" to="/insights">Trends ↗</Link>}>
           {o.category_spend.length ? (
             <>
-              <div className="donut-wrap">
-                <ResponsiveContainer width="100%" height={176}>
-                  <PieChart>
-                    <Pie data={o.category_spend} dataKey="amount" nameKey="name" innerRadius={56} outerRadius={78} paddingAngle={2} stroke="none">
-                      {o.category_spend.map(c => <Cell key={c.name} fill={c.color} />)}
-                    </Pie>
-                    <Tooltip {...chartTooltip} formatter={v => money(Number(v))} />
-                  </PieChart>
-                </ResponsiveContainer>
-                <div className="donut-center"><strong>{money(o.expenses, { compact: true })}</strong><span>total spend</span></div>
+              <div className="allocation">
+                <div className="allocation-total"><span>Total spend</span><strong>{money(o.expenses)}</strong></div>
+                <div className="allocation-bar" role="img" aria-label="Share of spending by category">
+                  {o.category_spend.map(c => <span key={c.name} title={`${c.name}: ${money(c.amount)} (${c.share}%)`} style={{ flexGrow: c.amount, background: c.color }} />)}
+                </div>
               </div>
               <div className="category-legend">
                 {o.category_spend.slice(0, 6).map(c => (

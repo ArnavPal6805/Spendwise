@@ -28,7 +28,7 @@ export default function Budgets() {
   return (
     <>
       <div className="page-heading">
-        <div><div className="eyebrow">Spend with intent</div><h1>Budgets</h1><p className="subtitle">Monthly limits per category for {monthLabel(month, money.locale)}.</p></div>
+        <div><h1>Budgets</h1><p className="subtitle">Monthly limits per category for {monthLabel(month, money.locale)}.</p></div>
         <div className="heading-actions">
           <MonthPicker month={month} onChange={setMonth} />
           <button className="button secondary" disabled={copy.isPending} onClick={async () => {
@@ -56,7 +56,7 @@ export default function Budgets() {
                   return (
                     <div className="budget-row" key={b.id}>
                       <div className="budget-title">
-                        <span className="category-name"><span className="merchant-icon small" style={{ color: b.color, background: `${b.color}1f` }}><CategoryIcon icon={cat?.icon} size={13} /></span><strong>{b.category}</strong></span>
+                        <span className="category-name"><span className="merchant-icon small" style={{ color: b.color }}><CategoryIcon icon={cat?.icon} size={13} /></span><strong>{b.category}</strong></span>
                         <div className="row">
                           <span className="muted small">{money(b.spent)} of {money(b.limit)}</span>
                           <button className="icon-button ghost" aria-label={`Edit ${b.category} budget`} onClick={() => setEditing(b)}><Pencil size={14} /></button>
