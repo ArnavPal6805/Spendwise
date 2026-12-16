@@ -1,0 +1,59 @@
+# Render Blueprint: deploys SpendWise for free (see DEPLOY.md for the step-by-step guide).
+#
+#   spendwise-api  FastAPI backend in Docker, free web service (sleeps after 15 min idle)
+#   spendwise      React frontend, free static site (always on)
+#
+# The database is NOT created here: Render's free Postgres is deleted after 30 days,
+# so we use Neon's free Postgres instead and paste its connection string as DATABASE_URL.
+# Redis is optional; without it the app falls back to in-process caching and rate limiting.
+
+services:
+  - type: web
+    name: spendwise-api
+    runtime: docker
+    plan: free
+    region: singapore          # pick the region closest to you; cannot be changed later
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY
+        generateValue: true    # Render generates a strong random secret for you
+      - key: DATABASE_URL
+        sync: false            # you paste the Neon connection string when creating the Blueprint
+      - key: WEB_CONCURRENCY
+        value: "1"             # one worker fits the 512 MB free instance
+      - key: SEED_DEMO
+        value: reset           # rebuild the demo account with fresh data every time the server wakes up
+      - key: LOGIN_RATE_LIMIT_PER_MINUTE
+        value: "30"
+      - key: GEMINI_API_KEY
+        sync: false            # optional: free key from https://aistudio.google.com/apikey; empty = AI off
+
+  - type: web
+    name: spendwise
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    autoDeployTrigger: commit
+    envVars:
+      - key: VITE_DEMO_EMAIL
+        value: demo@spendwise.app
+      - key: VITE_DEMO_PASSWORD
+        value: demo12345
+    routes:
+      # The browser only ever talks to the static site; /api calls are forwarded to the backend.
+      # Same origin means the httpOnly refresh cookie is first-party and no CORS is needed.
+      # If Render gave your backend a different URL (e.g. spendwise-api-ab12.onrender.com),
+      # change this destination to match.
+      - type: rewrite
+        source: /api/*
+        destination: https://spendwise-api.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html

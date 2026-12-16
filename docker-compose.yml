@@ -1,31 +1,70 @@
+# Full stack: PostgreSQL + Redis + FastAPI + React (served by nginx).
+#   cp .env.example .env    # then edit SECRET_KEY (and optionally GEMINI_API_KEY)
+#   docker compose up --build
+# App: http://localhost:8080   API docs: http://localhost:8000/api/docs
+name: spendwise
+
 services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: spendwise
-      POSTGRES_PASSWORD: spendwise
-      POSTGRES_DB: spendwise
+      POSTGRES_USER: ${POSTGRES_USER:-spendwise}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-spendwise}
+      POSTGRES_DB: ${POSTGRES_DB:-spendwise}
     volumes:
-      - spendwise_db:/var/lib/postgresql/data
+      - spendwise_pg:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U spendwise -d spendwise"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
   backend:
     build: ./backend
     environment:
-      DATABASE_URL: postgresql+psycopg://spendwise:spendwise@db:5432/spendwise
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-spendwise}:${POSTGRES_PASSWORD:-spendwise}@db:5432/${POSTGRES_DB:-spendwise}
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: ${SECRET_KEY:-dev-only-insecure-secret-change-me}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:5173}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-gemini-3.5-flash-lite}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      DEMO_EMAIL: ${DEMO_EMAIL:-demo@spendwise.app}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-demo12345}
     ports:
-      - "8000:8000"
+      - "${API_PORT:-8000}:8000"
     depends_on:
       db:
         condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        # Shows an "Explore the demo account" button on the sign-in page. Leave empty to hide it.
+        VITE_DEMO_EMAIL: ${PUBLIC_DEMO_EMAIL:-demo@spendwise.app}
+        VITE_DEMO_PASSWORD: ${PUBLIC_DEMO_PASSWORD:-demo12345}
     ports:
-      - "5173:5173"
+      - "${WEB_PORT:-8080}:80"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
-  spendwise_db:
+  spendwise_pg:
