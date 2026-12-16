@@ -3,6 +3,8 @@ import { navTo } from './helpers'
 
 test('the demo account shows a populated dashboard and insights', async ({ page }) => {
   await page.goto('/')
+  // Wait for the sign-in form before deciding whether this build has a demo button.
+  await expect(page.locator('form').getByRole('button', { name: 'Sign in' })).toBeVisible()
   const demo = page.getByRole('button', { name: 'Explore the demo account' })
   test.skip(!(await demo.isVisible()), 'demo login is not enabled in this build')
   await demo.click()
