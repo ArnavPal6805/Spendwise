@@ -2,7 +2,7 @@
 
 **Understand where your money goes.** SpendWise is a full-stack personal finance app: import bank statements (CSV or PDF) and get automatic categorisation, budgets, savings goals, subscription detection, anomaly alerts, multi-month trends, and optional AI insights powered by Google Gemini (free tier).
 
-**Live demo:** _add your Render URL here after following [DEPLOY.md](DEPLOY.md)_ · **Deploy your own for free:** [DEPLOY.md](DEPLOY.md)
+**Live demo:** [spendwise-oluz.onrender.com](https://spendwise-oluz.onrender.com) (click *Explore the demo account*; the free server may take up to a minute to wake up) · **Deploy your own for free:** [DEPLOY.md](DEPLOY.md)
 
 > SpendWise analyses statements you choose to import. It never asks for bank passwords and does not give financial advice.
 
